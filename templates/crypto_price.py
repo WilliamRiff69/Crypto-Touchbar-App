@@ -84,12 +84,12 @@ try:
             tmp_file.close() 
 
         print(output)
-except urllib2.URLError, e:
+except urllib2.URLError as e:
     try:
         tmp_file = open("/tmp/"+coin_ticker+"-"+fiat_ticker+"-"+output_type+".txt", "r")
-        print 'CACHED ' + tmp_file.read() 
-    except IOError, e:
+        print('CACHED ' + tmp_file.read())
+    except IOError as e:
         print('Unable to get data from API & no cache available')
-except ValueError, e:
+except ValueError as e:
     print('There was an error formatting the output: %s' % e)
 # Please submit any issues https://github.com/chrislennon/Crypto-Touchbar-App/issues with the above script
